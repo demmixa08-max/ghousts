@@ -1,106 +1,64 @@
-<!doctype html>
-<html lang="ru">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>♛Ghousts♛ · Белый лисёнок</title>
-<link rel="icon" href="avatar.jpg">
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>♛ Ghousts · Белый лисёнок</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 68% 30%,#301b49,transparent 58%),#0d0817;color:white;font:16px/1.5 "Segoe UI",sans-serif;padding:4vw}
-main{width:min(1120px,100%);position:relative;isolation:isolate;border-radius:32px;overflow:hidden;border:1px solid #ffffff36;box-shadow:0 30px 90px #07020fb3;background:#140921;display:flex;align-items:center;min-height:min(630px,52vw);padding:6% 6.5%}
-main:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10061ed9,transparent 66%),url(fox.jpg) 69% center/cover;z-index:-1}
-section{width:53%}
-button,a{color:inherit;font:inherit;cursor:pointer;transition:transform .25s,background .25s;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-button:hover,a:hover{transform:translateY(-3px)}
-:focus-visible{outline:3px solid white;outline-offset:4px}
-#portrait{padding:4px;border:0;background:linear-gradient(125deg,#fff,#b380fa 55%,#fc2547);border-radius:50%;box-shadow:0 0 42px #9a60fd44}
-#portrait img{width:clamp(110px,11vw,154px);border:4px solid #170d28;border-radius:50%}
-h1{font:normal clamp(38px,5vw,68px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:22px 0 12px}
-p{margin:0;color:#eadff8;font-size:clamp(16px,1.55vw,20px)}
-nav{display:flex;gap:12px;margin-top:32px}
-nav>* ,#close{height:50px;border-radius:99px;background:#281a3ccc;border:1px solid #ffffff50;gap:10px;padding:0 24px;font-weight:600}
-#about{background:#d91139;border-color:#ff5573}
-#about:hover{background:#ec1741}
-svg{width:21px;height:21px;fill:currentColor}
-dialog{background:#170d26;color:white;padding:0;border:1px solid #ffffff45;border-radius:24px;width:min(90vw,540px);overflow:hidden}
-dialog::backdrop{background:#070210cc;backdrop-filter:blur(10px)}
-dialog img{width:100%;display:block;max-height:85svh;object-fit:contain}
-#close{position:absolute;right:14px;top:14px;width:42px;height:42px;padding:0;font:26px Arial}
-article{padding:36px clamp(22px,5vw,36px)}article p{font-size:1.0625rem;line-height:1.52}article p+p{margin-top:16px}article b{color:#fff}article nav{margin-top:22px}
-h2{font:38px Georgia;margin:0 0 18px}
-aside{display:flex;gap:10px;margin-top:24px}
-i{border-radius:50%;background:white;width:26px;height:26px}i+i{background:#ff1939}i:last-child{background:#9451fa}
-[hidden]{display:none}
-@media(max-width:760px){
-body{padding:16px}
-main{max-width:470px;padding:0 22px 38px;display:block;text-align:center;border-radius:26px}
-main:before{background:linear-gradient(transparent 46%,#140921 99%),url(fox.jpg) 92% top/cover;bottom:auto;height:min(95vw,460px)}
-section{width:100%;padding-top:min(62vw,300px)}
-h1{font-size:clamp(30px,9vw,44px);margin-top:16px}
-nav{justify-content:center;margin-top:24px;flex-wrap:wrap}
-nav>*{padding:0 16px}
-}
-dialog{max-height:92svh;overflow:auto}#portrait img{padding:3%;background:#eedaf5}h1{letter-spacing:-.03em} [hidden]{display:none!important}
-.lang{position:absolute;top:18px;left:22px;display:flex;background:#160d25dd;border:1px solid #ffffff36;border-radius:24px;padding:3px;z-index:1}
-.lang button{border:0;background:transparent;padding:7px 12px;border-radius:20px;font:600 14px "Segoe UI",sans-serif;color:#dfcefa}
-.lang button[aria-pressed=true]{background:#f4eaff;color:#281333}
-@media(min-width:761px){main{padding-top:max(85px,6%)}}
-@media(max-width:760px){.lang{left:12px;top:12px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:68px;background:#100b1b;color:#fff9fc;font:17px/1.55 'Segoe UI',sans-serif}body,h1,h2,p,figure{margin:0}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;transition:.3s}button:focus-visible,a:focus-visible{outline:3px solid #ff7b99;outline-offset:4px}button:hover,a:hover{color:#ffa3bc}img{display:block;width:100%}header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:15px 6%;background:linear-gradient(#110a21bc,transparent);transition:.35s}header.dark{background:#100b1be8;backdrop-filter:blur(14px)}header:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:#fa4160;transform-origin:left;transform:scaleX(var(--progress,0))}nav,.row,.brand,.langs{display:flex;align-items:center;gap:26px}header,.row{font-size:15px;font-weight:600}.brand{font:24px Georgia;gap:10px}.brand img{width:37px;border-radius:50%}.langs{gap:4px;background:#1a102a99;border:1px solid #ffffff3d;border-radius:24px;padding:3px}.langs button{padding:5px 11px;font-size:13px;border-radius:20px}.langs [aria-pressed=true]{background:#fff4fb;color:#311d45}
+#top{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden;padding:115px 9% 145px}
+#sky{position:absolute;inset:0;z-index:-3;background:url(fox.jpg) 63% center/cover;transform:translateY(var(--y,0px))}
+#top:after{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#100b1b,transparent 26%),linear-gradient(90deg,#12071ec9,transparent 65%)}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.petals i{position:absolute;top:-40px;background:#ff425d;clip-path:polygon(47% 65%,0 55%,23% 43%,8% 11%,42% 33%,52% 0,63% 34%,95% 15%,78% 49%,100% 58%,55% 67%,48% 100%);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-23vw,115vh) rotate(480deg)}}
+#avatar{width:clamp(110px,10.5vw,166px);border:3px solid white;box-shadow:0 0 0 6px #ffffff22;border-radius:50%;overflow:hidden}#avatar:hover{transform:rotate(-6deg)}
+h1,h2{font:normal clamp(56px,8.7vw,154px)/1.08 Georgia,serif;letter-spacing:-.055em}h1{margin:16px 0 6px}h2{font-size:clamp(40px,5vw,82px);margin-bottom:26px}#top p{font-size:clamp(20px,2vw,29px);color:#ede2ff}.row{margin-top:32px;gap:14px;flex-wrap:wrap}.pill{display:inline-flex;justify-content:center;align-items:center;padding:13px 26px;background:#2c1f40aa;border:1px solid #ffffff45;border-radius:40px}.pill:hover{transform:translateY(-3px);background:#473064;color:white}.red,.red:hover{background:#d81741;color:white;border-color:#f85977}
+.scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap}.scroll i{border:1px solid;border-radius:20px;width:18px;height:29px;display:grid;justify-items:center;padding:4px}.scroll i:after{content:'';width:3px;height:6px;border-radius:3px;background:white;animation:slide 1.8s infinite}@keyframes slide{to{transform:translateY(12px);opacity:0}}
+.wrap{width:min(1120px,86%);margin:auto;padding:clamp(70px,10vw,145px) 0}
+#bio{display:grid;grid-template-columns:42% 1fr;gap:10%;align-items:center}#bio p{color:#dfd3ed;margin:16px 0;font-size:clamp(17px,1.4vw,21px)}b{color:#fff}.photo{background:#fff6f5;padding:12px 12px 19px;display:block;width:100%;border-radius:5px;box-shadow:0 20px 60px #08051366;color:#36213d;transform:rotate(var(--tilt));position:relative}.photo:hover{transform:rotate(0) scale(1.025);color:#ab1638;z-index:1}.photo span{display:block;font:italic clamp(18px,2.1vw,30px) Georgia;margin-top:18px}.photo:before{content:'';position:absolute;top:-12px;left:36%;width:28%;height:28px;background:#efa5b6bc;transform:rotate(-5deg)}
+#games{background:#0b0c16;position:relative;isolation:isolate;overflow:hidden}#games:before{content:'';inset:0;position:absolute;background:radial-gradient(ellipse at 30% 50%,#333858,transparent 75%);z-index:-1}
+#games .wrap{padding:7vw 0}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:26px}small{display:block;color:#ff93a8;font-size:14px;font-weight:600;letter-spacing:.1em;margin-bottom:10px}.heading h2{margin:0}.arrows{display:flex;gap:8px}.arrows button,.control{width:46px;height:46px;border:1px solid #ffffff60;background:#11091cab;display:grid;place-items:center;border-radius:50%;font:30px/1 Georgia}.stage{position:relative;display:block;cursor:zoom-in;width:100%;border-radius:18px;overflow:hidden}.stage img{aspect-ratio:16/9;object-fit:cover}.stage span{position:absolute;right:16px;bottom:16px;font-size:22px;border-radius:14px;background:#11091caa;padding:5px 11px}.thumbs{display:flex;gap:12px;margin-top:16px}.thumbs button{width:25%;border-radius:9px;overflow:hidden;opacity:.5;border:2px solid transparent}.thumbs button[aria-pressed=true]{opacity:1;border-color:#ff597a}.thumbs button:hover{opacity:1}.thumbs img{aspect-ratio:3;object-fit:cover}
+#album{text-align:center;background:radial-gradient(ellipse,#4a245c,transparent 72%)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:70px auto 0;width:94%}
+footer{text-align:center;padding:74px 5% 50px;background:linear-gradient(#100b1b, #25163e)}footer .row{justify-content:center;margin:0 auto 54px}footer>a{color:#d8b8ea;font-size:15px}
+dialog{background:transparent;border:0;padding:0;color:white;max-width:100%;max-height:100%;overflow:visible}dialog::backdrop{background:#070511ed;backdrop-filter:blur(12px)}dialog img{max-width:94vw;max-height:84svh;object-fit:contain;width:auto;margin:auto}dialog .control{position:fixed;top:15px;right:15px}dialog .arrows{justify-content:center;margin-top:10px}body:has(dialog[open]){overflow:hidden}
+.reveal{transition:opacity .85s,transform .85s}.wait{opacity:0;transform:translateY(50px)}
+@media(max-width:800px){nav{display:none}#top{align-items:flex-end;padding:0 7% 86px;min-height:max(100svh,690px)}#sky{bottom:auto;height:clamp(360px,64svh,145vw);background-position:86% top}#top:after{background:linear-gradient(transparent min(56vw,34svh),#100b1b clamp(360px,64svh,145vw))}#avatar{width:92px}h1{font-size:clamp(64px,15vw,98px);margin:7px 0}#top .row{margin-top:20px}.scroll{bottom:19px}.pill{padding:12px 19px}#bio{display:flex;flex-direction:column-reverse;gap:54px;padding-top:50px}#bio .photo{width:min(85%,365px)}.pair{grid-template-columns:1fr;gap:58px;margin-top:52px}.heading{align-items:center}.heading h2{font-size:clamp(27px,6.6vw,45px)}.arrows button{width:40px;height:40px}.thumbs{gap:6px}.thumbs img{aspect-ratio:1.55}#games .wrap{padding:60px 0}.wrap{width:88%}header{padding:12px 6%}.stage span{bottom:6px;right:6px}.photo span{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.wait{opacity:1;transform:none}}
 </style>
-<main><div class="lang" role="group" aria-label="Язык"><button lang="ru" aria-label="Русский">RU</button><button lang="en" aria-label="English">EN</button></div><section>
-<button id="portrait" aria-label="Увеличить аватар"><img src="avatar.jpg" alt="Белый лисёнок с алым бантом"></button>
-<h1>♛Ghousts♛</h1>
-<p>Белый лисёнок</p>
-<nav><button id="about">Обо мне</button>
-<a href="https://github.com/demmixa08-max" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.38.82 1.11.82 2.24v3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .5"/></svg>GitHub</a></nav>
-</section></main>
-<dialog aria-label="Обо мне"><button id="close" aria-label="Закрыть">×</button><img src="avatar.jpg" alt="Аватар крупным планом"><article>
-<h2>Обо мне</h2>
-<p>На <b>Half-Life</b> я вырос. Про эту вселенную могу болтать часами. Особенно если речь о лоре или Альянсе.</p>
-<p>Люблю стратегии и обожаю вселенную <b>Warhammer</b>. Ещё играю в <b>Halo</b>, <b>CS 1.6</b>, <b>Arma 3</b> и всякое в этом духе.</p>
-<p>Всегда рад новым знакомствам. Захочешь пообщаться — пиши в Discord, я там <b>@ghousts</b>.</p>
-<aside aria-hidden="true"><i></i><i></i><i></i></aside><nav><a href="https://steamcommunity.com/profiles/76561199219932369/" target="_blank" rel="noopener">Steam · Medick</a></nav></article></dialog>
+<header><a href="#top" class="brand"><img src="avatar.jpg" alt="">Ghousts</a><nav><a href="#bio" data-en="About me">Обо мне</a><a href="#games" data-en="Screenshots">Скриншоты</a><a href="#album" data-en="Fox album">Лисий альбом</a></nav><div class="langs"><button lang="ru">RU</button><button lang="en">EN</button></div></header>
+<main><section id="top"><div id="sky"></div><div class="petals"></div><div><button id="avatar" data-view="avatar.jpg"><img src="avatar.jpg" alt="Ghousts"></button><h1>Ghousts</h1><p data-en="White Fox Cub">Белый лисёнок</p><div class="row"><a class="pill red" href="#bio" data-en="About me">Обо мне</a><a class="pill steam" href="https://steamcommunity.com/profiles/76561199219932369/" target="_blank" rel="noopener">Steam · Medick</a></div></div><a class="scroll" href="#bio"><i></i><span data-en="Scroll down">Листай вниз</span></a></section>
+<section class="wrap reveal" id="bio"><button class="photo" data-view="Hello.gif" style="--tilt:-5deg"><img src="hello.png" alt=""><span data-en="Hey there!">Привет!</span></button><div><h2 data-en="About me">Обо мне</h2><p data-en="I grew up on <b>Half-Life</b>. I could talk about it for hours. Especially when it comes to the lore or the Combine.">На <b>Half-Life</b> я вырос. Про эту вселенную могу болтать часами. Особенно если речь о лоре или Альянсе.</p><p data-en="I love strategy games and I’m a huge <b>Warhammer</b> fan. I also play <b>Halo</b>, <b>CS 1.6</b>, <b>Arma 3</b> and games like that.">Люблю стратегии и обожаю вселенную <b>Warhammer</b>. Ещё играю в <b>Halo</b>, <b>CS 1.6</b>, <b>Arma 3</b> и всякое в этом духе.</p><p data-en="I like meeting new people and chatting about whatever comes up. Say hi on Discord! I’m <b>@ghousts</b>.">Всегда рад новым знакомствам. Захочешь пообщаться — пиши в Discord, я там <b>@ghousts</b>.</p></div></section>
+<section id="games"><div class="wrap reveal"><small data-en="STEAM SCREENSHOTS">СКРИНШОТЫ ИЗ STEAM</small><div class="heading"><h2>Space Marine 2</h2><div class="arrows"><button data-step="-1">‹</button><button data-step="1">›</button></div></div><button class="stage"><img src="0.jpg" alt="Space Marine 2"><span>⛶</span></button><div class="thumbs"></div></div></section>
+<section id="album"><div class="wrap"><h2 class="reveal" data-en="Fox album">Лисий альбом</h2><div class="pair"><div class="reveal"><button class="photo" data-view="Gaming.webp" style="--tilt:-4deg"><img src="Gaming.webp" alt=""><span data-en="Just one more round…">Ещё одну катку…</span></button></div><div class="reveal"><button class="photo" data-view="Snow.webp" style="--tilt:4deg"><img src="Snow.webp" alt=""><span data-en="Look who I made!">Смотри, кого слепил!</span></button></div></div></div></section>
+</main><footer><h2 data-en="Let’s chat">Давай знакомиться</h2><div class="row"><button id="copy" class="red pill">Discord · @ghousts</button><a class="pill" href="https://github.com/demmixa08-max" target="_blank" rel="noopener">GitHub</a></div><a href="#top" data-en="Back to top">Наверх</a></footer>
+<dialog><button class="control" aria-label="Close">×</button><img alt="Ghousts"><div class="arrows"><button data-step="-1">‹</button><button data-step="1">›</button></div></dialog>
 <script>
-const modal=document.querySelector('dialog');
-function show(photo){
-modal.querySelector('img').hidden=!photo;
-modal.querySelector('article').hidden=photo;
-modal.setAttribute('aria-label',photo?(document.documentElement.lang==='ru'?'Аватар':'Avatar'):document.querySelector('h2').textContent);
-modal.showModal();modal.scrollTop=0
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],assets={},src=f=>assets[f]||f,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const modal=$('dialog'),big=$('dialog img'),stage=$('.stage'),hero=$('#sky');
+let lang='ru',index=0,group=[],pos=0;
+function translate(l){
+lang=l;document.documentElement.lang=l;document.title='Ghousts · '+(l==='ru'?'Белый лисёнок':'White Fox Cub');
+all('[data-en]').forEach(x=>{x.dataset.ru??=x.innerHTML;x.innerHTML=x.dataset[l]});
+all('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.lang===l));
+all('[data-step]').forEach(x=>x.ariaLabel=x.dataset.step==='1'?(l==='ru'?'Дальше':'Next'):(l==='ru'?'Назад':'Previous'));
+$('.control').ariaLabel=l==='ru'?'Закрыть':'Close';stage.ariaLabel=l==='ru'?'Увеличить скриншот':'View screenshot';
 }
-document.querySelector('#portrait').onclick=()=>show(true);
-document.querySelector('#about').onclick=()=>show(false);
-document.querySelector('#close').onclick=()=>modal.close();
-modal.onclick=e=>{if(e.target===modal)modal.close()}
-
-const pick=s=>document.querySelector(s);
-const translations=[
-['section p','textContent','Белый лисёнок','White Fox Cub'],
-['#about','textContent','Обо мне','About me'],
-['h2','textContent','Обо мне','About me'],
-['#portrait','aria-label','Увеличить аватар','Enlarge avatar'],
-['#portrait img','alt','Белый лисёнок с алым бантом','White fox cub with a scarlet bow'],
-['dialog img','alt','Аватар крупным планом','Avatar close-up'],
-['#close','aria-label','Закрыть','Close'],
-['article a','textContent','Steam · Medick','Steam · Medick'],
-['.lang','aria-label','Язык','Language'],
-['article p:nth-of-type(1)','innerHTML',pick('article p:nth-of-type(1)').innerHTML,'I grew up on <b>Half-Life</b>. I could talk about it for hours. Especially when it comes to the lore or the Combine.'],
-['article p:nth-of-type(2)','innerHTML',pick('article p:nth-of-type(2)').innerHTML,'I love strategy games and I’m a huge <b>Warhammer</b> fan. I also play <b>Halo</b>, <b>CS 1.6</b>, <b>Arma 3</b> and games like that.'],
-['article p:nth-of-type(3)','innerHTML',pick('article p:nth-of-type(3)').innerHTML,'I like meeting new people and chatting about whatever comes up. Say hi on Discord! I’m <b>@ghousts</b>.']
-];
-const buttons=document.querySelectorAll('.lang button');
-function language(lang){
-document.documentElement.lang=lang;
-document.title='♛Ghousts♛ · '+(lang==='ru'?'Белый лисёнок':'White Fox Cub');
-for(const [selector,key,ru,en] of translations){
-const el=pick(selector),value=lang==='ru'?ru:en;
-if(key==='aria-label')el.setAttribute(key,value);else el[key]=value;
+all('.langs button').forEach(x=>x.onclick=()=>{translate(x.lang);try{localStorage.setItem('ghoustsLang',x.lang)}catch{}});
+let initial=navigator.language.startsWith('ru')?'ru':'en';try{let l=localStorage.getItem('ghoustsLang');if(['en','ru'].includes(l))initial=l}catch{}translate(initial);
+if(!reduce){
+$('#bio img').src=src('Hello.gif');
+for(let i=0;i<16;i++){let p=document.createElement('i');p.style.cssText='left:'+((i*37)%120)+'%;width:'+(8+i%6*3)+'px;aspect-ratio:1;animation-duration:'+(9+i%7)+'s;animation-delay:-'+i*3.1+'s;opacity:'+(0.24+i%4*.13);$('.petals').append(p)}
+let io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+all('.reveal').forEach(x=>{x.classList.add('wait');io.observe(x)});
 }
-buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)));
-}
-buttons.forEach(b=>b.onclick=()=>{language(b.lang);try{localStorage.setItem('ghoustsLang',b.lang)}catch{}});
-let initial=navigator.language.toLowerCase().startsWith('ru')?'ru':'en';
-try{const saved=localStorage.getItem('ghoustsLang');if(['ru','en'].includes(saved))initial=saved}catch{}
-language(initial);
+function scrollPage(){let y=scrollY;$('header').classList.toggle('dark',y>45);$('header').style.setProperty('--progress',y/Math.max(1,document.documentElement.scrollHeight-innerHeight));if(!reduce)hero.style.setProperty('--y',Math.min(y,innerHeight)*(innerWidth>800?.19:.05)+'px')}
+addEventListener('scroll',scrollPage,{passive:true});addEventListener('resize',scrollPage);scrollPage();
+const shots=['0.jpg','1.jpg','2.jpg','3.jpg'],pics=['Gaming.webp','Snow.webp'];
+shots.forEach((f,i)=>{let b=document.createElement('button'),img=new Image();img.src=src(f);img.alt='Space Marine 2 · '+(i+1);b.append(img);b.onclick=()=>slide(i);$('.thumbs').append(b)});
+function slide(n){index=(n+shots.length)%shots.length;$('.stage img').src=src(shots[index]);all('.thumbs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));if(!reduce)stage.animate([{opacity:.45},{opacity:1}],{duration:380})}slide(0);
+function openPic(g,n){group=g;pos=n;big.src=src(g[n]);$('dialog .arrows').style.display=g.length>1?'flex':'none';if(!modal.open)modal.showModal()}
+stage.onclick=()=>openPic(shots,index);
+all('[data-view]').forEach(x=>x.onclick=()=>{let f=x.dataset.view;pics.includes(f)?openPic(pics,pics.indexOf(f)):openPic([f],0)});
+$('.control').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};modal.onclose=()=>{if(group===shots)slide(pos);big.removeAttribute('src')};
+function step(n){if(modal.open)openPic(group,(pos+n+group.length)%group.length);else slide(index+n)}
+all('[data-step]').forEach(b=>b.onclick=()=>step(+b.dataset.step));
+document.addEventListener('keydown',e=>{if(!modal.open&&!(stage.getBoundingClientRect().bottom>0&&stage.getBoundingClientRect().top<innerHeight))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+for(let el of [stage,big]){let start;el.ontouchstart=e=>start=e.touches[0];el.ontouchend=e=>{let t=e.changedTouches[0],d=start.clientX-t.clientX;if(Math.abs(d)>Math.max(50,Math.abs(start.clientY-t.clientY))){if(e.cancelable)e.preventDefault();step(Math.sign(d))}}}
+$('#copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('ghousts');ok=true}catch{let tmp=document.createElement('textarea');tmp.value='ghousts';document.body.append(tmp);tmp.select();ok=document.execCommand('copy');tmp.remove()}if(ok){$('#copy').textContent=lang==='ru'?'Ник скопирован!':'Copied!';setTimeout(()=>$('#copy').textContent='Discord · @ghousts',1800)}else prompt('Discord','ghousts')};
 </script></html>
 
