@@ -7,8 +7,8 @@
   document.title = cfg.name + " — About Me";
   $("tag").textContent = cfg.discord;
   $("steam").href = cfg.steam;
-  $("steam").ariaLabel = "Профиль " + cfg.name + " в Steam, в новой вкладке";
-  $("discord").ariaLabel = "Скопировать " + cfg.discord + " для Discord";
+  $("steam").ariaLabel = (EN?"Profile of ":"Профиль ") + cfg.name + (EN?" on Steam, opens in a new tab":" в Steam, в новой вкладке");
+  $("discord").ariaLabel = (EN?"Copy ":"Скопировать ") + cfg.discord + (EN?" for Discord":" для Discord");
   for (const text of cfg.bio) {
     const paragraph = document.createElement("p");
     text.split("**").forEach((part, i) => {
@@ -41,7 +41,7 @@
       try { copied = document.execCommand("copy"); } catch {}
       if (copied) selection.removeAllRanges();
     }
-    toast(copied ? "Ник " + cfg.discord + " скопирован" : "Скопируй ник для Discord — " + cfg.discord);
+    toast(copied ? (EN?"Username ":"Ник ") + cfg.discord + (EN?" copied":" скопирован") : (EN?"Copy my Discord handle — ":"Скопируй ник для Discord — ") + cfg.discord);
   };
 
   const mug = document.querySelector(".mug");
@@ -60,7 +60,7 @@
     const returnFocus = document.activeElement === card;
     card.hidden = !open;
     gift.ariaExpanded = String(open);
-    gift.ariaLabel = open ? "Закрыть подарок" : "Открыть подарок";
+    gift.ariaLabel = open ? (EN?"Close gift":"Закрыть подарок") : (EN?"Open gift":"Открыть подарок");
     if (open) {
       quip.classList.remove("visible");
       $("report").textContent = cfg.giftCaption;
@@ -91,7 +91,7 @@
   function controls() {
     const playing = !audio.paused;
     play.classList.toggle("playing",playing);
-    play.title = play.ariaLabel = !ready ? "Выбрать аудиофайл" : playing ? "Пауза" : "Воспроизвести";
+    play.title = play.ariaLabel = !ready ? (EN?"Choose audio file":"Выбрать аудиофайл") : playing ? (EN?"Pause":"Пауза") : (EN?"Play":"Воспроизвести");
   }
   function sync() {
     const duration = audio.duration;
@@ -101,8 +101,8 @@
     seek.value = seek.disabled ? 0 : position;
     seek.style.setProperty("--progress", (seek.value / seek.max * 100) + "%");
     $("time").textContent = clock(position);
-    $("time").title = seek.disabled ? "" : "Длительность " + clock(duration);
-    seek.ariaValueText = seek.disabled ? "Трек не выбран" : clock(position) + " из " + clock(duration);
+    $("time").title = seek.disabled ? "" : (EN?"Duration ":"Длительность ") + clock(duration);
+    seek.ariaValueText = seek.disabled ? (EN?"No track selected":"Трек не выбран") : clock(position) + (EN?" of ":" из ") + clock(duration);
   }
   function load(src, title) {
     audio.pause();
@@ -110,7 +110,7 @@
     localURL = src.startsWith("blob:") ? src : "";
     ready = true;
     pick.textContent = title || src.split("/").pop().replace(/\.[^.]*$/,"");
-    pick.title = pick.textContent + " · Выбрать другой файл";
+    pick.title = pick.textContent + (EN?" · Choose another file":" · Выбрать другой файл");
     audio.src = src;
     controls();
     sync();
@@ -127,17 +127,17 @@
     if (!ready) return selectMusic();
     if (!audio.paused) return audio.pause();
     try { await audio.play(); } catch (err) {
-      if (err.name !== "AbortError") toast("Не удалось включить аудио. Попробуй другой файл.");
+      if (err.name !== "AbortError") toast((EN?"Couldn’t start audio. Try another file.":"Не удалось включить аудио. Попробуй другой файл."));
     }
   };
   audio.addEventListener("error",() => {
     if (!ready) return;
     ready = false;
-    pick.textContent = "Выбрать музыку";
-    pick.title = "Выбрать другой файл";
+    pick.textContent = (EN?"Choose music":"Выбрать музыку");
+    pick.title = (EN?"Choose another file":"Выбрать другой файл");
     controls();
     sync();
-    toast("Файл не открылся. Проверь путь или выбери другой трек.");
+    toast((EN?"Couldn’t open this track. Check the path or choose another.":"Файл не открылся. Проверь путь или выбери другой трек."));
   });
   for (const ev of ["play","pause","ended"]) audio.addEventListener(ev,controls);
   for (const ev of ["durationchange","loadedmetadata","timeupdate","seeked","emptied"]) audio.addEventListener(ev,sync);
@@ -145,8 +145,8 @@
     if (!seek.disabled) { audio.currentTime = +seek.value; sync(); }
   };
   speaker.onclick = () => volumeOpen(panel.hidden);
-  volume.oninput = setVolume;
-  volume.value = Math.round(100 * cfg.music.volume);
+  volume.oninput = ()=>{setVolume();saveStore.setItem('haven.volume',volume.value)};
+  volume.value = saveStore.getItem('haven.volume') ?? Math.round(100 * cfg.music.volume);
   setVolume();
   if (cfg.music.src) load(cfg.music.src,cfg.music.title);
   controls();

@@ -52,8 +52,8 @@
     ctx.fillRect(x-r,y-r,r*2,r*2);
   }
 
-  let snowing = cfg.snow && !motion.matches;
-  let power = !!cfg.lightsOn, wave = power ? 1 : 0;
+  let snowing = saveStore.bool('haven.snow',cfg.snow) && !motion.matches;
+  let power = saveStore.bool('haven.tree',!!cfg.lightsOn), wave = power ? 1 : 0;
   let t = 0, snowTime = 0, tea = 0, warm = wave, repaint = true;
   function drawSnow(dt) {
     const ctx = weather.ctx;
@@ -104,7 +104,7 @@
   function setSnow(value) {
     snowing=value;
     snowSwitch.setAttribute("aria-pressed",String(snowing));
-    snowSwitch.title = snowing ? "Остановить снег" : "Включить снег";
+    snowSwitch.title = snowing ? (EN?"Stop snow":"Остановить снег") : (EN?"Start snow":"Включить снег");
     repaint=true;
     wake();
   }
@@ -188,10 +188,10 @@
   const rope={x:0,y:0,vx:0,vy:0, bend:0, vb:0};
   let drag=null, scale=1, base=0, threshold=0, last=0, raf=0;
   function flip() {
-    power=!power;
+    power=!power;saveStore.setItem('haven.tree',power);window.score?.cue("bell");
     tree.setAttribute("aria-pressed",String(power));
     knob.setAttribute("aria-pressed",String(power));
-    $("report").textContent = power ? "Гирлянда включена" : "Гирлянда выключена";
+    $("report").textContent = power ? (EN?"Tree lights on":"Гирлянда включена") : (EN?"Tree lights off":"Гирлянда выключена");
     hint.classList.add("gone");
     if (motion.matches) warm = wave = power ? 1 : 0;
     repaint=true;
@@ -245,10 +245,10 @@
   knob.onclick=event=>{ if(event.detail===0 && !event.pointerType) tug(); };
   let stars=false,constellation=0,holdTimer,heldStar=false;
   function starlight(){
-    stars=!stars;
+    stars=!stars;window.score?.cue("sleigh");
     if(motion.matches)constellation=stars?1:0;
-    $("report").textContent=stars?"В окне появилось созвездие":"Созвездие скрылось";
-    tree.title=stars?"Удерживай, чтобы спрятать созвездие":"Переключить гирлянду (L)";
+    $("report").textContent=stars?(EN?"A constellation appeared in the window":"В окне появилось созвездие"):(EN?"The constellation faded":"Созвездие скрылось");
+    tree.title=stars?(EN?"Hold to hide the constellation":"Удерживай, чтобы спрятать созвездие"):(EN?"Toggle lights (L)":"Переключить гирлянду (L)");
     repaint=true;wake();
   }
   tree.onpointerdown=e=>{
@@ -268,12 +268,12 @@
   document.addEventListener("keydown",e=>{
     if(e.code==="KeyL" && !document.querySelector("dialog[open]") && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat && !drag && e.target.tagName!=="INPUT") tug();
   });
-  snowSwitch.onclick=()=>setSnow(!snowing);
+  snowSwitch.onclick=()=>{setSnow(!snowing);saveStore.setItem('haven.snow',snowing)};
   room.querySelector(".mug").addEventListener("click",()=>{tea=1;wake();});
   motion.addEventListener("change",()=>{
     Object.keys(rope).forEach(k=>rope[k]=0);
     warm=wave=power?1:0;
-    setSnow(cfg.snow && !motion.matches);
+    setSnow(saveStore.bool('haven.snow',cfg.snow) && !motion.matches);
   });
 
   function paintCord() {
@@ -355,3 +355,4 @@
   resize();
   setSnow(snowing);
 })();
+

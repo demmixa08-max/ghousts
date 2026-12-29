@@ -1,0 +1,83 @@
+const EN=(()=>{let l=new URLSearchParams(location.search).get('lang');try{l=l||saveStore.getItem('medick.lang')}catch{}return l?l==='en':!navigator.language.startsWith('ru')})();
+document.documentElement.lang=EN?'en':'ru';
+document.title=EN?'Medick — About Me':'Medick — Обо мне';
+if(EN){
+const words={
+ "Зимняя комната Medick. Про Half-Life, стратегии и Warhammer. Заходи, зажигай ёлку и пиши в Discord.": "Medick’s winter room. Half-Life, strategy games and Warhammer. Come in, switch on the tree lights and say hi on Discord.",
+ "В наушниках и с геймпадом у ёлки. За окном идёт снег, на столе кофе и подарок.": "Playing a game by the Christmas tree. Snow falls outside, with coffee and a gift on the desk.",
+ "Гирлянда на ёлке": "Christmas tree lights",
+ "Переключить гирлянду (L)": "Toggle lights (L)",
+ "Переключить гирлянду": "Toggle lights",
+ "Потяните звёздочку вниз, нажмите на неё или используйте клавишу L.": "Pull the star down, click it or press L.",
+ "Сделать глоток кофе": "Take a sip of coffee",
+ "Открыть подарок": "Open gift",
+ "Закрыть открытку": "Close postcard",
+ "Снегокот в красном шарфике": "Snowcat in a red scarf",
+ "Снег за окном": "Snow outside",
+ "Остановить снег": "Stop snow",
+ "Профиль Medick в Steam, в новой вкладке": "Medick on Steam, opens in a new tab",
+ "Скопировать ник в Discord": "Copy Discord username",
+ "Музыкальный плеер": "Music player",
+ "Выбрать аудиофайл": "Choose audio file",
+ "Выбрать музыку с устройства": "Choose music from your device",
+ "Выбрать музыку": "Choose music",
+ "Позиция в треке": "Track position",
+ "Открыть локальный аудиофайл": "Open local audio file",
+ "Открыть аудиофайл": "Open audio file",
+ "Громкость": "Volume",
+ "Громкость в процентах": "Volume percentage",
+ "Вниз к книжному шкафу": "Down to the bookshelf",
+ "Книжный шкаф": "Bookshelf",
+ "Погладить спящего кота": "Pet the sleeping cat",
+ "Мр-р...": "Purr…",
+ "Встряхнуть снежный шар": "Shake the snow globe",
+ "Альбом печатей": "Seal album",
+ "Три печати": "Three seals",
+ "Открыть портал в Зен": "Open the portal to Xen",
+ "Аномалия": "Anomaly",
+ "Потяни за корешок или нажми": "Pull a spine or click a book",
+ "К коту и снежному шару": "Visit the cat and snow globe",
+ "Предыдущая полка": "Previous shelf",
+ "Следующая полка": "Next shelf",
+ "Артбук": "Artbook",
+ "На полку": "Back to shelf",
+ "Прочитать записку под закладкой": "Read the note under the bookmark",
+ "Под закладкой что-то есть": "Something is tucked under the bookmark",
+ "Спрятать записку": "Hide note",
+ "Сургучная печать": "Wax seal",
+ "Предыдущий разворот": "Previous spread",
+ "Следующий разворот": "Next spread",
+ "Увеличить иллюстрацию": "Enlarge illustration",
+ "К книге": "Back to book",
+ "Уменьшить": "Zoom out",
+ "Вписать в экран": "Fit to screen",
+ "Увеличить": "Zoom in",
+ "Закрыть альбом": "Close album",
+ "Собери все три и найди разлом над книгами.": "Collect all three seals to find a rift above the books.",
+ "Пар проявляет невидимые чернила. Загляни в подарок после кофе.": "Steam reveals invisible ink. Check the gift after sipping your coffee.",
+ "Один брат оставил записку под закладкой в синей книге.": "A brother left a note under the bookmark in the blue book.",
+ "Встряхни снежный шар справа от книг. ": "Shake the snow globe to the right of the books.",
+ "До него можно добраться по стрелке.": "Use the arrow to reach it.",
+ "Открыть тайный разворот": "Open secret spread",
+ "Открыть портал": "Open portal",
+ "Как менялась печать? Нажми на знаки в порядке первых трёх разворотов.": "How did the seal change? Pick the symbols in the order they appeared on the first three spreads.",
+ "Солнце": "Sun",
+ "Луна": "Moon",
+ "Башня": "Tower",
+ "Запечатать": "Seal it",
+ "Вернуться к книге": "Return to the book",
+ "Портал в Зен": "Portal to Xen",
+ "Путешественница в защитном костюме протягивает открытку среди парящих островов": "A traveller in a protective suit offers a postcard among floating islands",
+ "Забрать открытку Half-Life 3 — скоро™": "Collect the Half-Life 3 — coming soon™ postcard",
+ "Нажми на открытку": "Tap the postcard",
+ "Закрыть портал": "Close portal",
+ "Потяни": "Pull"
+};
+for(const el of document.querySelectorAll('*')){
+ for(let key of ['aria-label','alt','title','content']){const v=el.getAttribute(key);if(Object.hasOwn(words,v))el.setAttribute(key,words[v])}
+ for(let n of el.childNodes)if(n.nodeType===3&&Object.hasOwn(words,n.data.trim()))n.data=n.data.replace(n.data.trim(),words[n.data.trim()]);
+}
+}
+const switcher=document.getElementById('langSwitch');
+switcher.textContent=EN?'РУС':'EN';switcher.title=EN?'Перейти на русский':'Switch to English';
+switcher.onclick=()=>{let l=EN?'ru':'en';try{saveStore.setItem('medick.lang',l)}catch{}let url=new URL(location);url.searchParams.set('lang',l);location.assign(url)};

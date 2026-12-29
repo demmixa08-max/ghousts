@@ -34,7 +34,7 @@
       el.querySelector("i").style.backgroundImage="url("+JSON.stringify(book.cover)+")";
       const longest=Math.max(...book.title.split(/\s+/).map(word=>typography.measureText(word).width));
       title.style.fontSize=Math.min(1.38,725/longest,23/book.title.length)+"cqw";
-      el.setAttribute("aria-label","Взять книгу «"+book.title+"»");
+      el.setAttribute("aria-label",(EN?"Pick up «":"Взять книгу «")+book.title+"»");
       el.addEventListener("pointerdown",e=>grab(e,el,book));
       el.addEventListener("click",e=>{if(!e.detail) take(el,book);});
     }
@@ -135,7 +135,7 @@
   }
   async function take(el,book) {
     if(busy || mode!=="shelf")return;
-    busy=true;active=book;spine=el;page=0;
+    window.score.enter(book===window.SECRET_BOOK?5:books.indexOf(book)+1);busy=true;active=book;spine=el;page=0;
     if(book.imperial && window.keepsakes.has("cathedral") && !book.pages.some(p=>p.hiddenChapter))book.pages.push(window.CATHEDRAL);
     const from=fit(el);
     const first=imageFor(book.pages[0].image);
@@ -145,7 +145,7 @@
     library.classList.add("near","bookOpen");
     flight.querySelector(".coverArt").style.backgroundImage="url("+JSON.stringify(book.cover)+")";
     flight.querySelector("b").textContent=book.title;
-    flight.querySelector("i").textContent="А Р Т Б У К";
+    flight.querySelector("i").textContent=(EN?"A R T B O O K":"А Р Т Б У К");
     $("ribbon").hidden=!book.note;
     $("secret").textContent=book.note || "";
     reader.hidden=false;reader.style.visibility="hidden";
@@ -174,7 +174,7 @@
     const frames=flightFrames(fit(current)).reverse();
     frames[1].offset=.53;
     await animate(flight,frames,635,"cubic-bezier(.5,.05,.28,1)");
-    library.close();
+    library.close();window.score.leave();
     flight.hidden=true;
     current.style.visibility="";
     current.focus({preventScroll:true});
@@ -187,7 +187,7 @@
   function note(open) {
     $("secret").hidden=!open;
     $("ribbon").setAttribute("aria-expanded",String(open));
-    $("ribbon").ariaLabel=open?"Спрятать записку":"Прочитать записку под закладкой";
+    $("ribbon").ariaLabel=open?(EN?"Hide note":"Спрятать записку"):(EN?"Read the note under the bookmark":"Прочитать записку под закладкой");
     if(open)$("reading").textContent=active.note;
     if(open && active.imperial)window.keepsakes.claim("seal",$("secret"));
   }
@@ -242,7 +242,7 @@
       pen.fillStyle="#77532b";
       pen.textAlign="left";pen.font="700 21px Nunito";
       pen.letterSpacing="4px";pen.fillText(active.title.toUpperCase(),59,62);
-      pen.textAlign="right";pen.fillText("АРТБУК",w-229,62);
+      pen.textAlign="right";pen.fillText((EN?"ARTBOOK":"АРТБУК"),w-229,62);
       pen.letterSpacing="0px";
     } else {
       pen.textAlign="center";pen.fillStyle="#785332";pen.font="750 26px Nunito";
@@ -269,7 +269,7 @@
       pen.restore();
     } else {
       pen.textAlign="center";pen.fillStyle="#842d2d";pen.font="600 27px Nunito";
-      pen.fillText("Изображение недоступно",x+cw/2,y+ch/2);
+      pen.fillText((EN?"Image unavailable":"Изображение недоступно"),x+cw/2,y+ch/2);
     }
     pen.fillStyle="#45251f";
     if(mobile) {
@@ -283,7 +283,7 @@
       const cx=w*.75;
       pen.textAlign="center";
       pen.fillStyle="#966743";pen.font="600 27px Nunito";pen.letterSpacing="4px";
-      pen.fillText("ГЛАВА "+(index+1),cx,324);
+      pen.fillText((EN?"CHAPTER ":"ГЛАВА ")+(index+1),cx,324);
       pen.letterSpacing="0px";pen.fillStyle="#46281f";pen.font="bold 57px Georgia,serif";
       pen.fillText(pageData.title,cx,436,595);
       pen.font="600 31px Nunito";wrap(pen,pageData.caption,cx,528,524,44);
@@ -313,7 +313,7 @@
     $("wax").hidden=!active.imperial;
     $("wax").dataset.solved=String(!!item.hiddenChapter);
     $("wax").textContent=["☾","♜","☀"][page] || "XIII";
-    $("wax").ariaLabel="Сургучная печать. "+(["Луна","Башня","Солнце"][page] || "Библиотекарий Империума");
+    $("wax").ariaLabel=(EN?"Wax seal. ":"Сургучная печать. ")+([(EN?"Moon":"Луна"),(EN?"Tower":"Башня"),(EN?"Sun":"Солнце")][page] || (EN?"Imperial Librarian":"Библиотекарий Империума"));
     $("wax").title=$("wax").ariaLabel;
     $("goldDust").hidden=!item.hiddenChapter;
     $("reading").textContent=item.title+". "+item.caption;
@@ -389,7 +389,7 @@
   }
   async function turn(direction,start=0,finish=true) {
     if(busy || mode!=="book" || page+direction<0 || page+direction>=active.pages.length)return;
-    busy=true;note(false);
+    busy=true;note(false);if(finish)window.score.cue("paper");
     const ver=revision;
     await leaf(page+direction).ready;
     if(!reduce.matches && !document.hidden && revision===ver) {
@@ -577,3 +577,4 @@
     });
   };
 })();
+

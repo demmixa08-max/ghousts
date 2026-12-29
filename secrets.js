@@ -5,28 +5,28 @@
   const key="medick.winter.v1", names=["tea","seal","snow"];
   const stamp=["λ","XIII","❄"];
   let found=new Set(),hot=false;
-  try { found=new Set(JSON.parse(localStorage.getItem(key)||"[]")); } catch {}
+  try { found=new Set(JSON.parse(saveStore.getItem(key)||"[]")); } catch {}
   const has=id=>found.has(id);
   function save(id){
     found.add(id);
-    try{localStorage.setItem(key,JSON.stringify([...found]));}catch{}
+    try{saveStore.setItem(key,JSON.stringify([...found]));}catch{}
     refresh();
   }
   function refresh(){
     const total=names.filter(has).length;
     $("collection").querySelector("span").textContent=total+" / 3";
-    $("collection").ariaLabel="Альбом печатей. Собрано "+total+" из трёх";
+    $("collection").ariaLabel=(EN?"Seal album. Collected ":"Альбом печатей. Собрано ")+total+(EN?" of three":" из трёх");
     $("collection").classList.toggle("complete",total===3);
     $("journal").querySelectorAll("li").forEach((li,i)=>{
       li.classList.toggle("collected",has(names[i]));
-      if(has(names[i]))li.querySelector("p").textContent=["Тёплая открытка",has("cathedral")?"Библиотекарий Империума":"Записка брата","Снежный шар"][i];
-      li.setAttribute("aria-label",(has(names[i])?"Найдено. ":"Не найдено. ")+li.innerText);
+      if(has(names[i]))li.querySelector("p").textContent=[(EN?"Warm postcard":"Тёплая открытка"),has("cathedral")?(EN?"Imperial Librarian":"Библиотекарий Империума"):(EN?"A brother’s note":"Записка брата"),(EN?"Snow globe":"Снежный шар")][i];
+      li.setAttribute("aria-label",(has(names[i])?(EN?"Found. ":"Найдено. "):(EN?"Not found. ":"Не найдено. "))+li.innerText);
     });
     $("rift").hidden=total!==3;
     $("reward").hidden=!has("card");
     $("enter").hidden=total!==3;
-    if(total===3)$("rewardHint").textContent=has("card")?"Открытка из Зена в коллекции.":"Над книгами появился разлом. Коснись его.";
-    if(has("card"))$("enter").textContent="Вернуться в Зен";
+    if(total===3)$("rewardHint").textContent=has("card")?(EN?"The postcard from Xen is in your collection.":"Открытка из Зена в коллекции."):(EN?"A rift opened above the books. Touch it.":"Над книгами появился разлом. Коснись его.");
+    if(has("card"))$("enter").textContent=(EN?"Return to Xen":"Вернуться в Зен");
   }
   function claim(id,element) {
     const fresh=!has(id);
@@ -41,7 +41,7 @@
     const response=document.createElement("div");
     response.className="discovery";
     response.setAttribute("role","status");
-    response.textContent=count===3?"3 / 3   ·   Над книгами открылся разлом":"Печать "+count+" / 3   ·   Подсказки на полке";
+    response.textContent=count===3?(EN?"3 / 3   ·   A rift opened above the books":"3 / 3   ·   Над книгами открылся разлом"):(EN?"Seal ":"Печать ")+count+(EN?" / 3   ·   Hints on the shelf":" / 3   ·   Подсказки на полке");
     ($("library").open?$("library"):document.body).append(response);
     setTimeout(()=>response.remove(),3200);
   }
@@ -60,7 +60,7 @@
     hot=true;
     if(!has("tea")){
       const tip=document.createElement("small");
-      tip.textContent="Пока чай горячий, загляни в подарок.";
+      tip.textContent=(EN?"Check the gift while your coffee is hot.":"Пока кофе горячий, загляни в подарок.");
       $("quip").append(tip);
     }
     if(++clicks%3===0){
@@ -73,7 +73,7 @@
     if($("card").hidden)return;
     if(hot || has("tea"))claim("tea",$("card"));
     else if(!$("card").querySelector("small")){
-      const tip=document.createElement("small");tip.textContent="Чернила проявляются от чайного пара.";
+      const tip=document.createElement("small");tip.textContent=(EN?"Steam reveals the ink.":"Чернила проявляются от пара.");
       $("card").append(tip);
     }
     if(has("tea"))$("card").querySelector("small")?.remove();
@@ -88,15 +88,15 @@
   let strokes=0;
   cat.addEventListener("click",()=>{
     const label=cat.querySelector("span");
-    label.textContent=["Мр-р...","Ещё пять минут…","Не АФК. Сплю."][strokes++%3];
+    label.textContent=[(EN?"Purr…":"Мр-р..."),(EN?"Five more minutes…":"Ещё пять минут…"),(EN?"Not AFK. Asleep.":"Не АФК. Сплю.")][strokes++%3];
     cat.classList.toggle("pawprint",strokes%3!==1);
     setTimeout(()=>cat.classList.remove("pawprint"),2100);
   });
   function side(right){
     $("shelfMode").classList.toggle("shift",right);
     $("shelfSide").setAttribute("aria-pressed",String(right));
-    $("shelfSide").ariaLabel=right?"Вернуться к книгам":"К коту и снежному шару";
-    $("shelfGuide").textContent=right?"Погладь кота или встряхни шар":"Потяни за корешок или нажми";
+    $("shelfSide").ariaLabel=right?(EN?"Back to the books":"Вернуться к книгам"):(EN?"Visit the cat and snow globe":"К коту и снежному шару");
+    $("shelfGuide").textContent=right?(EN?"Pet the cat or shake the globe":"Погладь кота или встряхни шар"):(EN?"Pull a spine or click a book":"Потяни за корешок или нажми");
     for(const el of [$("spines"),$("collection"),$("rift")])el.inert=right;
     cat.inert=globe.inert=!right && narrow.matches;
   }
@@ -127,7 +127,7 @@
     $("cancelWax").onclick=()=>puzzle.close();
     $("sealIt").onclick=()=>{
       if(code.join("")!=="012"){
-        result.textContent="Печать не совпала. Проверь порядок знаков.";
+        result.textContent=(EN?"Wrong seal. Check the order of the symbols.":"Печать не совпала. Проверь порядок знаков.");
         code=[];$("sealIt").disabled=true;return;
       }
       save("cathedral");puzzle.close();onSolved();
@@ -189,7 +189,7 @@
     }
     if(!closing && r===1)portal.classList.add("ready");
     if(closing && r===0){
-      portal.close();active=false;
+      portal.close();window.score.leave();active=false;
       if(has("card"))openJournal();
       return;
     }
@@ -198,8 +198,8 @@
   function openPortal(){
     if(active)return;
     $("journal").close();active=true;closing=false;r=0;t=0;dx=dy=0;
-    portal.showModal();size();last=performance.now();
-    $("invite").textContent=has("card")?"Открытка уже в альбоме":"Нажми на открытку";
+    window.score.enter(5);portal.showModal();size();last=performance.now();
+    $("invite").textContent=has("card")?(EN?"Postcard already collected":"Открытка уже в альбоме"):(EN?"Tap the postcard":"Нажми на открытку");
     raf=requestAnimationFrame(frame);
   }
   function leaveGate(){
@@ -221,3 +221,4 @@
     else if(active){last=performance.now();raf=requestAnimationFrame(frame);}
   });
 })();
+
