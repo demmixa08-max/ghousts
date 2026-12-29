@@ -1,64 +1,216 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>♛ Ghousts · Белый лисёнок</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:68px;background:#100b1b;color:#fff9fc;font:17px/1.55 'Segoe UI',sans-serif}body,h1,h2,p,figure{margin:0}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;transition:.3s}button:focus-visible,a:focus-visible{outline:3px solid #ff7b99;outline-offset:4px}button:hover,a:hover{color:#ffa3bc}img{display:block;width:100%}header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:15px 6%;background:linear-gradient(#110a21bc,transparent);transition:.35s}header.dark{background:#100b1be8;backdrop-filter:blur(14px)}header:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:#fa4160;transform-origin:left;transform:scaleX(var(--progress,0))}nav,.row,.brand,.langs{display:flex;align-items:center;gap:26px}header,.row{font-size:15px;font-weight:600}.brand{font:24px Georgia;gap:10px}.brand img{width:37px;border-radius:50%}.langs{gap:4px;background:#1a102a99;border:1px solid #ffffff3d;border-radius:24px;padding:3px}.langs button{padding:5px 11px;font-size:13px;border-radius:20px}.langs [aria-pressed=true]{background:#fff4fb;color:#311d45}
-#top{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden;padding:115px 9% 145px}
-#sky{position:absolute;inset:0;z-index:-3;background:url(fox.jpg) 63% center/cover;transform:translateY(var(--y,0px))}
-#top:after{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#100b1b,transparent 26%),linear-gradient(90deg,#12071ec9,transparent 65%)}
-.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.petals i{position:absolute;top:-40px;background:#ff425d;clip-path:polygon(47% 65%,0 55%,23% 43%,8% 11%,42% 33%,52% 0,63% 34%,95% 15%,78% 49%,100% 58%,55% 67%,48% 100%);animation:fall linear infinite}
-@keyframes fall{to{transform:translate(-23vw,115vh) rotate(480deg)}}
-#avatar{width:clamp(110px,10.5vw,166px);border:3px solid white;box-shadow:0 0 0 6px #ffffff22;border-radius:50%;overflow:hidden}#avatar:hover{transform:rotate(-6deg)}
-h1,h2{font:normal clamp(56px,8.7vw,154px)/1.08 Georgia,serif;letter-spacing:-.055em}h1{margin:16px 0 6px}h2{font-size:clamp(40px,5vw,82px);margin-bottom:26px}#top p{font-size:clamp(20px,2vw,29px);color:#ede2ff}.row{margin-top:32px;gap:14px;flex-wrap:wrap}.pill{display:inline-flex;justify-content:center;align-items:center;padding:13px 26px;background:#2c1f40aa;border:1px solid #ffffff45;border-radius:40px}.pill:hover{transform:translateY(-3px);background:#473064;color:white}.red,.red:hover{background:#d81741;color:white;border-color:#f85977}
-.scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap}.scroll i{border:1px solid;border-radius:20px;width:18px;height:29px;display:grid;justify-items:center;padding:4px}.scroll i:after{content:'';width:3px;height:6px;border-radius:3px;background:white;animation:slide 1.8s infinite}@keyframes slide{to{transform:translateY(12px);opacity:0}}
-.wrap{width:min(1120px,86%);margin:auto;padding:clamp(70px,10vw,145px) 0}
-#bio{display:grid;grid-template-columns:42% 1fr;gap:10%;align-items:center}#bio p{color:#dfd3ed;margin:16px 0;font-size:clamp(17px,1.4vw,21px)}b{color:#fff}.photo{background:#fff6f5;padding:12px 12px 19px;display:block;width:100%;border-radius:5px;box-shadow:0 20px 60px #08051366;color:#36213d;transform:rotate(var(--tilt));position:relative}.photo:hover{transform:rotate(0) scale(1.025);color:#ab1638;z-index:1}.photo span{display:block;font:italic clamp(18px,2.1vw,30px) Georgia;margin-top:18px}.photo:before{content:'';position:absolute;top:-12px;left:36%;width:28%;height:28px;background:#efa5b6bc;transform:rotate(-5deg)}
-#games{background:#0b0c16;position:relative;isolation:isolate;overflow:hidden}#games:before{content:'';inset:0;position:absolute;background:radial-gradient(ellipse at 30% 50%,#333858,transparent 75%);z-index:-1}
-#games .wrap{padding:7vw 0}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:26px}small{display:block;color:#ff93a8;font-size:14px;font-weight:600;letter-spacing:.1em;margin-bottom:10px}.heading h2{margin:0}.arrows{display:flex;gap:8px}.arrows button,.control{width:46px;height:46px;border:1px solid #ffffff60;background:#11091cab;display:grid;place-items:center;border-radius:50%;font:30px/1 Georgia}.stage{position:relative;display:block;cursor:zoom-in;width:100%;border-radius:18px;overflow:hidden}.stage img{aspect-ratio:16/9;object-fit:cover}.stage span{position:absolute;right:16px;bottom:16px;font-size:22px;border-radius:14px;background:#11091caa;padding:5px 11px}.thumbs{display:flex;gap:12px;margin-top:16px}.thumbs button{width:25%;border-radius:9px;overflow:hidden;opacity:.5;border:2px solid transparent}.thumbs button[aria-pressed=true]{opacity:1;border-color:#ff597a}.thumbs button:hover{opacity:1}.thumbs img{aspect-ratio:3;object-fit:cover}
-#album{text-align:center;background:radial-gradient(ellipse,#4a245c,transparent 72%)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:70px auto 0;width:94%}
-footer{text-align:center;padding:74px 5% 50px;background:linear-gradient(#100b1b, #25163e)}footer .row{justify-content:center;margin:0 auto 54px}footer>a{color:#d8b8ea;font-size:15px}
-dialog{background:transparent;border:0;padding:0;color:white;max-width:100%;max-height:100%;overflow:visible}dialog::backdrop{background:#070511ed;backdrop-filter:blur(12px)}dialog img{max-width:94vw;max-height:84svh;object-fit:contain;width:auto;margin:auto}dialog .control{position:fixed;top:15px;right:15px}dialog .arrows{justify-content:center;margin-top:10px}body:has(dialog[open]){overflow:hidden}
-.reveal{transition:opacity .85s,transform .85s}.wait{opacity:0;transform:translateY(50px)}
-@media(max-width:800px){nav{display:none}#top{align-items:flex-end;padding:0 7% 86px;min-height:max(100svh,690px)}#sky{bottom:auto;height:clamp(360px,64svh,145vw);background-position:86% top}#top:after{background:linear-gradient(transparent min(56vw,34svh),#100b1b clamp(360px,64svh,145vw))}#avatar{width:92px}h1{font-size:clamp(64px,15vw,98px);margin:7px 0}#top .row{margin-top:20px}.scroll{bottom:19px}.pill{padding:12px 19px}#bio{display:flex;flex-direction:column-reverse;gap:54px;padding-top:50px}#bio .photo{width:min(85%,365px)}.pair{grid-template-columns:1fr;gap:58px;margin-top:52px}.heading{align-items:center}.heading h2{font-size:clamp(27px,6.6vw,45px)}.arrows button{width:40px;height:40px}.thumbs{gap:6px}.thumbs img{aspect-ratio:1.55}#games .wrap{padding:60px 0}.wrap{width:88%}header{padding:12px 6%}.stage span{bottom:6px;right:6px}.photo span{font-size:23px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.wait{opacity:1;transform:none}}
-</style>
-<header><a href="#top" class="brand"><img src="avatar.jpg" alt="">Ghousts</a><nav><a href="#bio" data-en="About me">Обо мне</a><a href="#games" data-en="Screenshots">Скриншоты</a><a href="#album" data-en="Fox album">Лисий альбом</a></nav><div class="langs"><button lang="ru">RU</button><button lang="en">EN</button></div></header>
-<main><section id="top"><div id="sky"></div><div class="petals"></div><div><button id="avatar" data-view="avatar.jpg"><img src="avatar.jpg" alt="Ghousts"></button><h1>Ghousts</h1><p data-en="White Fox Cub">Белый лисёнок</p><div class="row"><a class="pill red" href="#bio" data-en="About me">Обо мне</a><a class="pill steam" href="https://steamcommunity.com/profiles/76561199219932369/" target="_blank" rel="noopener">Steam · Medick</a></div></div><a class="scroll" href="#bio"><i></i><span data-en="Scroll down">Листай вниз</span></a></section>
-<section class="wrap reveal" id="bio"><button class="photo" data-view="Hello.gif" style="--tilt:-5deg"><img src="hello.png" alt=""><span data-en="Hey there!">Привет!</span></button><div><h2 data-en="About me">Обо мне</h2><p data-en="I grew up on <b>Half-Life</b>. I could talk about it for hours. Especially when it comes to the lore or the Combine.">На <b>Half-Life</b> я вырос. Про эту вселенную могу болтать часами. Особенно если речь о лоре или Альянсе.</p><p data-en="I love strategy games and I’m a huge <b>Warhammer</b> fan. I also play <b>Halo</b>, <b>CS 1.6</b>, <b>Arma 3</b> and games like that.">Люблю стратегии и обожаю вселенную <b>Warhammer</b>. Ещё играю в <b>Halo</b>, <b>CS 1.6</b>, <b>Arma 3</b> и всякое в этом духе.</p><p data-en="I like meeting new people and chatting about whatever comes up. Say hi on Discord! I’m <b>@ghousts</b>.">Всегда рад новым знакомствам. Захочешь пообщаться — пиши в Discord, я там <b>@ghousts</b>.</p></div></section>
-<section id="games"><div class="wrap reveal"><small data-en="STEAM SCREENSHOTS">СКРИНШОТЫ ИЗ STEAM</small><div class="heading"><h2>Space Marine 2</h2><div class="arrows"><button data-step="-1">‹</button><button data-step="1">›</button></div></div><button class="stage"><img src="0.jpg" alt="Space Marine 2"><span>⛶</span></button><div class="thumbs"></div></div></section>
-<section id="album"><div class="wrap"><h2 class="reveal" data-en="Fox album">Лисий альбом</h2><div class="pair"><div class="reveal"><button class="photo" data-view="Gaming.webp" style="--tilt:-4deg"><img src="Gaming.webp" alt=""><span data-en="Just one more round…">Ещё одну катку…</span></button></div><div class="reveal"><button class="photo" data-view="Snow.webp" style="--tilt:4deg"><img src="Snow.webp" alt=""><span data-en="Look who I made!">Смотри, кого слепил!</span></button></div></div></div></section>
-</main><footer><h2 data-en="Let’s chat">Давай знакомиться</h2><div class="row"><button id="copy" class="red pill">Discord · @ghousts</button><a class="pill" href="https://github.com/demmixa08-max" target="_blank" rel="noopener">GitHub</a></div><a href="#top" data-en="Back to top">Наверх</a></footer>
-<dialog><button class="control" aria-label="Close">×</button><img alt="Ghousts"><div class="arrows"><button data-step="-1">‹</button><button data-step="1">›</button></div></dialog>
-<script>
-const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],assets={},src=f=>assets[f]||f,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const modal=$('dialog'),big=$('dialog img'),stage=$('.stage'),hero=$('#sky');
-let lang='ru',index=0,group=[],pos=0;
-function translate(l){
-lang=l;document.documentElement.lang=l;document.title='Ghousts · '+(l==='ru'?'Белый лисёнок':'White Fox Cub');
-all('[data-en]').forEach(x=>{x.dataset.ru??=x.innerHTML;x.innerHTML=x.dataset[l]});
-all('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.lang===l));
-all('[data-step]').forEach(x=>x.ariaLabel=x.dataset.step==='1'?(l==='ru'?'Дальше':'Next'):(l==='ru'?'Назад':'Previous'));
-$('.control').ariaLabel=l==='ru'?'Закрыть':'Close';stage.ariaLabel=l==='ru'?'Увеличить скриншот':'View screenshot';
-}
-all('.langs button').forEach(x=>x.onclick=()=>{translate(x.lang);try{localStorage.setItem('ghoustsLang',x.lang)}catch{}});
-let initial=navigator.language.startsWith('ru')?'ru':'en';try{let l=localStorage.getItem('ghoustsLang');if(['en','ru'].includes(l))initial=l}catch{}translate(initial);
-if(!reduce){
-$('#bio img').src=src('Hello.gif');
-for(let i=0;i<16;i++){let p=document.createElement('i');p.style.cssText='left:'+((i*37)%120)+'%;width:'+(8+i%6*3)+'px;aspect-ratio:1;animation-duration:'+(9+i%7)+'s;animation-delay:-'+i*3.1+'s;opacity:'+(0.24+i%4*.13);$('.petals').append(p)}
-let io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
-all('.reveal').forEach(x=>{x.classList.add('wait');io.observe(x)});
-}
-function scrollPage(){let y=scrollY;$('header').classList.toggle('dark',y>45);$('header').style.setProperty('--progress',y/Math.max(1,document.documentElement.scrollHeight-innerHeight));if(!reduce)hero.style.setProperty('--y',Math.min(y,innerHeight)*(innerWidth>800?.19:.05)+'px')}
-addEventListener('scroll',scrollPage,{passive:true});addEventListener('resize',scrollPage);scrollPage();
-const shots=['0.jpg','1.jpg','2.jpg','3.jpg'],pics=['Gaming.webp','Snow.webp'];
-shots.forEach((f,i)=>{let b=document.createElement('button'),img=new Image();img.src=src(f);img.alt='Space Marine 2 · '+(i+1);b.append(img);b.onclick=()=>slide(i);$('.thumbs').append(b)});
-function slide(n){index=(n+shots.length)%shots.length;$('.stage img').src=src(shots[index]);all('.thumbs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));if(!reduce)stage.animate([{opacity:.45},{opacity:1}],{duration:380})}slide(0);
-function openPic(g,n){group=g;pos=n;big.src=src(g[n]);$('dialog .arrows').style.display=g.length>1?'flex':'none';if(!modal.open)modal.showModal()}
-stage.onclick=()=>openPic(shots,index);
-all('[data-view]').forEach(x=>x.onclick=()=>{let f=x.dataset.view;pics.includes(f)?openPic(pics,pics.indexOf(f)):openPic([f],0)});
-$('.control').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};modal.onclose=()=>{if(group===shots)slide(pos);big.removeAttribute('src')};
-function step(n){if(modal.open)openPic(group,(pos+n+group.length)%group.length);else slide(index+n)}
-all('[data-step]').forEach(b=>b.onclick=()=>step(+b.dataset.step));
-document.addEventListener('keydown',e=>{if(!modal.open&&!(stage.getBoundingClientRect().bottom>0&&stage.getBoundingClientRect().top<innerHeight))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-for(let el of [stage,big]){let start;el.ontouchstart=e=>start=e.touches[0];el.ontouchend=e=>{let t=e.changedTouches[0],d=start.clientX-t.clientX;if(Math.abs(d)>Math.max(50,Math.abs(start.clientY-t.clientY))){if(e.cancelable)e.preventDefault();step(Math.sign(d))}}}
-$('#copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('ghousts');ok=true}catch{let tmp=document.createElement('textarea');tmp.value='ghousts';document.body.append(tmp);tmp.select();ok=document.execCommand('copy');tmp.remove()}if(ok){$('#copy').textContent=lang==='ru'?'Ник скопирован!':'Copied!';setTimeout(()=>$('#copy').textContent='Discord · @ghousts',1800)}else prompt('Discord','ghousts')};
-</script></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1732">
+  <meta name="description" content="Зимняя комната Medick. Про Half-Life, стратегии и Warhammer. Заходи, зажигай ёлку и пиши в Discord.">
+  <title>Medick — About Me</title>
+  <link rel="icon" href="assets/cat.png">
+  <link rel="preload" href="assets/winter.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="secrets.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="room.js" defer></script>
+  <script src="books.js" defer></script>
+  <script src="library.js" defer></script>
+  <script src="secrets.js" defer></script>
+</head>
+<body>
+<main id="evening">
+  <div id="stage">
+    <div id="room">
+      <img class="painting" src="assets/winter.webp" width="1672" height="941" alt="В наушниках и с геймпадом у ёлки. За окном идёт снег, на столе чай и подарок." fetchpriority="high" draggable="false">
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <canvas id="lights" aria-hidden="true"></canvas>
+      <div class="reflection" aria-hidden="true"></div>
+      <div class="lantern" aria-hidden="true"></div>
+      <div class="controller" aria-hidden="true"></div>
+      <canvas id="steamCloud" aria-hidden="true"></canvas>
+      <button class="spot tree" aria-label="Гирлянда на ёлке" aria-pressed="false" aria-keyshortcuts="L" title="Переключить гирлянду (L)"></button>
+      <div id="pendant">
+        <svg class="cord" aria-hidden="true" overflow="visible" width="4" height="4">
+          <path stroke="#512a31" stroke-width="4.6"></path>
+          <path stroke="#ffce86" stroke-width="3.1"></path>
+          <path stroke="#ae583b" stroke-dasharray="1.6 4" stroke-width="2.6"></path>
+        </svg>
+        <div id="tugHint" aria-hidden="true">Потяни
+          <svg viewBox="0 0 72 40" fill="none"><path d="M3 6Q18 43 66 24M55 19Q61 22 68 23L61 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <button id="handle" type="button" aria-label="Переключить гирлянду" aria-pressed="false" aria-describedby="tugHelp">
+          <svg class="pullStar" viewBox="0 0 86 98" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gold" x2=".45" y2="1"><stop stop-color="#fffbcb"/><stop offset=".55" stop-color="#ffce69"/><stop offset="1" stop-color="#f48a43"/></linearGradient>
+              <linearGradient id="satin" x2=".25" y2="1"><stop stop-color="#ff8a80"/><stop offset=".46" stop-color="#db494e"/><stop offset="1" stop-color="#942441"/></linearGradient>
+              <path id="star" d="M43 21 Q45 21 47 26 L56 44 77 47 Q84 48 79 54 L64 69 68 89 Q69 96 62 93 L43 83 24 93 Q17 96 18 89 L22 69 7 54 Q2 48 9 47 L30 44 39 26 Q41 21 43 21Z"/>
+            </defs>
+            <ellipse cx="43" cy="15" rx="6" ry="10" stroke="#ffca79" stroke-width="4"/>
+            <g stroke="#752d44" stroke-width="1.8" stroke-linejoin="round" fill="url(#satin)">
+              <path d="M40 12 Q17 -5 17 12 Q14 27 39 19 L27 33 34 32 37 39 44 18 50 38 54 31 61 32 49 18 Q76 27 68 8 Q65 1 46 12Z"/>
+              <path d="M40 16Q21 6 22 16Q24 21 40 16M46 16Q63 6 64 16Q63 20 46 16" fill="#971e39" stroke="none"/>
+              <rect x="37" y="9" width="12" height="14" rx="5"/>
+            </g>
+            <use href="#star" fill="url(#gold)" stroke="#9a482b" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M43 24V61L56 44ZM7 50L43 61 30 44ZM21 91L43 61 22 69ZM65 91L43 61V83ZM79 50L43 61 64 69Z" fill="#fff6b6" opacity=".75"/>
+            <use href="#star" stroke="#ffe9af" stroke-width="1.9" stroke-linejoin="round"/>
+          </svg>
+          <svg class="meter" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="100"/></svg>
+        </button>
+        <span class="sr" id="tugHelp">Потяните звёздочку вниз, нажмите на неё или используйте клавишу L.</span>
+      </div>
+      <button class="spot mug" aria-label="Сделать глоток чая" aria-controls="quip"></button>
+      <div id="quip" role="status"></div>
+      <button class="spot gift" aria-label="Открыть подарок" aria-expanded="false" aria-controls="card"></button>
+      <button id="card" aria-label="Закрыть открытку" hidden>
+        <img width="480" height="480" src="assets/postcard.webp" alt="Снегокот в красном шарфике">
+        <span></span>
+      </button>
+    </div>
+    <button id="snowToggle" aria-pressed="true" aria-label="Снег за окном" title="Остановить снег">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g id="ice"><path d="M12 1.5V22.5M8.7 3.8 12 7l3.3-3.2M8.7 20.2 12 17l3.3 3.2"/></g><use href="#ice" transform="rotate(60 12 12)"/><use href="#ice" transform="rotate(-60 12 12)"/><path class="slash" d="M2 2l20 20"/></svg>
+    </button>
+  </div>
 
+  <section id="about" aria-labelledby="name">
+    <div class="intro">
+      <div id="greeting"></div>
+      <div class="nameWrap">
+        <h1 id="name">Medick</h1>
+        <svg class="paw" viewBox="0 0 66 60" fill="currentColor" aria-hidden="true">
+          <ellipse cx="8" cy="25" rx="6.8" ry="10" transform="rotate(-25 8 25)"/><ellipse cx="23" cy="12" rx="7.6" ry="11" transform="rotate(-9 23 12)"/>
+          <ellipse cx="43" cy="12" rx="7.6" ry="11" transform="rotate(9 43 12)"/><ellipse cx="58" cy="25" rx="6.8" ry="10" transform="rotate(25 58 25)"/>
+          <path d="M13 45C15 39 23 26 33 26S52 39 53 46Q55 59 43 58C35 56 32 55 24 58Q10 60 13 45Z"/>
+        </svg>
+      </div>
+    </div>
+    <div id="bio"></div>
+    <div class="contacts">
+      <a id="steam" class="contact" href="https://steamcommunity.com/profiles/76561199219932369/" target="_blank" rel="noopener noreferrer" aria-label="Профиль Medick в Steam, в новой вкладке">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0A12 12 0 0 0 .03 11.27l6.44 2.66a3.35 3.35 0 0 1 2-.64l2.85-4.13v-.06a4.53 4.53 0 1 1 4.53 4.54h-.1l-4.06 2.9a3.38 3.38 0 0 1-6.69.7L.37 15.32A12 12 0 1 0 12 0ZM7.55 18.34l-1.48-.61a2.54 2.54 0 1 0 1.4-3.36l1.52.64a1.8 1.8 0 1 1-1.44 3.33Zm11.32-9.22a3.02 3.02 0 1 0-6.04 0 3.02 3.02 0 1 0 6.04 0Zm-5.28 0a2.27 2.27 0 1 1 4.54 0 2.27 2.27 0 1 1-4.54 0Z" fill-rule="evenodd"/></svg>
+        Steam
+      </a>
+      <button id="discord" class="contact" title="Скопировать ник в Discord">
+        <svg viewBox="0 0 28 22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M23.4 2.4A23 23 0 0 0 17.7.6l-.9 1.9a21 21 0 0 0-5.6 0L10.3.6a23 23 0 0 0-5.7 1.8C1.1 7.6.1 12.5.5 17.4a22 22 0 0 0 7 3.6l1.5-2.4-2.3-1.2.6-.5c4.2 2 9.2 2 13.4 0l.6.5-2.3 1.2 1.5 2.4a22 22 0 0 0 7-3.6c.4-5.7-1.2-10.7-4.1-15ZM9.6 14.6c-3.4 0-3.4-5.9 0-5.9s3.4 5.9 0 5.9Zm8.8 0c-3.4 0-3.4-5.9 0-5.9s3.4 5.9 0 5.9Z"/></svg>
+        <span id="tag"></span>
+        <svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.2"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section id="player" aria-label="Музыкальный плеер">
+    <audio id="audio" preload="metadata"></audio>
+    <input type="file" id="chooser" accept="audio/*,.mp3,.m4a,.ogg,.oga,.wav,.flac,.aac,.opus" hidden>
+    <button id="play" aria-label="Выбрать аудиофайл">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M6 4.9Q6 2 8.6 3.5L20.2 10.6Q22.4 12 20.2 13.4L8.6 20.5Q6 22 6 19Z"/><path class="pause" d="M5 5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Z"/></svg>
+    </button>
+    <div class="track">
+      <div class="trackTop"><button id="pick" title="Выбрать музыку с устройства">Выбрать музыку</button><span id="time">0:00</span></div>
+      <input type="range" id="seek" min="0" max="100" step="0.1" value="0" disabled aria-label="Позиция в треке">
+    </div>
+    <button id="folder" aria-label="Открыть локальный аудиофайл" title="Открыть аудиофайл">
+      <svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17V6q0-2 2-2h5l2.3 2.8H19q2 0 2 2V10M3 18l2-6q.4-1.2 2-1.2h14q1.6 0 1 2l-1.7 5.6Q20 20 18 20H5q-2 0-2-2Z"/></svg>
+    </button>
+    <button id="speaker" aria-label="Громкость" title="Громкость" aria-expanded="false" aria-controls="volumePanel">
+      <svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H6L12 4V20L6 15H3Z"/><path class="waves" d="M16 8Q19.4 12 16 16M19 5Q25 12 19 19"/><path class="silent" d="m16 10 5 5m0-5-5 5"/></svg>
+    </button>
+    <div id="volumePanel" hidden><input type="range" id="volume" min="0" max="100" aria-label="Громкость в процентах"><span></span></div>
+  </section>
+  <div id="toast" role="status"></div>
+  <div class="sr" id="report" role="status"></div>
+  <a href="#shelfMode" class="down" aria-label="Вниз к книжному шкафу" title="Книжный шкаф"><svg viewBox="0 0 38 23"><path d="m6 6 13 9L32 6"/></svg></a>
+</main>
+  <section id="shelfMode" aria-label="Книжный шкаф" tabindex="-1">
+    <div class="shelfArt" id="shelf">
+      <div id="spines"></div>
+      <button class="catNap" aria-label="Погладить спящего кота"><span>Мр-р...</span></button>
+      <button class="globe" aria-label="Встряхнуть снежный шар"><canvas width="152" height="152"></canvas></button>
+      <div class="lit"></div>
+      <button id="collection" aria-label="Альбом печатей" aria-haspopup="dialog" title="Три печати">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 9Q11 4 3 5v19q7-1 12.8 3Q22 23 29 24V5q-8-1-13.2 4V27"/><path d="M21 6v8l2.2-1.5L25 14V5"/></svg>
+        <span>0 / 3</span>
+      </button>
+      <button id="rift" aria-label="Открыть портал в Зен" title="Аномалия" hidden>λ</button>
+    </div>
+    <p id="shelfGuide">Потяни за корешок или нажми</p>
+    <button id="shelfSide" aria-label="К коту и снежному шару" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    <div id="rows" class="libNav" hidden>
+      <button class="prev" aria-label="Предыдущая полка"></button>
+      <span></span>
+      <button class="next" aria-label="Следующая полка"></button>
+    </div>
+  </section>
+<dialog id="library" aria-label="Артбук">
+  <div id="reader" class="libView" hidden>
+    <button class="libAction dismiss" id="putBack"><span>На полку</span><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div id="codex">
+      <div id="volumeBody">
+        <div class="paperStack"></div>
+        <canvas id="spread" role="img"></canvas>
+        <button id="ribbon" aria-expanded="false" aria-label="Прочитать записку под закладкой" title="Под закладкой что-то есть"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 36 22 22 40 8 22ZM22 16 26 22 22 28 18 22Z" fill-rule="evenodd"/></svg></button>
+        <button id="secret" aria-label="Спрятать записку" hidden></button>
+        <button id="wax" aria-label="Сургучная печать" hidden></button>
+        <div id="goldDust" aria-hidden="true" hidden></div>
+      </div>
+    </div>
+    <div class="libNav" id="turns">
+      <button class="prev" aria-label="Предыдущий разворот" title="Предыдущий разворот"></button>
+      <span id="counter"></span>
+      <button class="next" aria-label="Следующий разворот" title="Следующий разворот"></button>
+      <i></i>
+      <button id="expand" aria-label="Увеличить иллюстрацию" title="Увеличить иллюстрацию">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>
+      </button>
+    </div>
+    <div id="reading" aria-live="polite" class="sr"></div>
+  </div>
+  <div id="flying" hidden aria-hidden="true">
+    <div id="backBoard"></div><div id="foreEdge"></div>
+    <div id="bookSpine"></div><div id="cover"><div class="coverArt"></div><b></b><i></i></div>
+  </div>
+  <div id="detail" class="libView" hidden>
+    <img draggable="false" id="fullImage" alt="">
+    <button class="libAction dismiss" id="backToBook"><span>К книге</span><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="libNav">
+      <button id="less" aria-label="Уменьшить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="ratio" aria-label="Вписать в экран">100%</button>
+      <button id="more" aria-label="Увеличить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="journal" aria-labelledby="collectionTitle">
+  <button id="closeJournal" aria-label="Закрыть альбом">×</button>
+  <h2 id="collectionTitle">Три печати</h2>
+  <p id="rewardHint">Собери все три и найди разлом над книгами.</p>
+  <ol>
+    <li><span>λ</span><p>Пар проявляет невидимые чернила. Загляни в подарок после чая.</p></li>
+    <li><span>XIII</span><p>Один брат оставил записку под закладкой в синей книге.</p></li>
+    <li><span>❄</span><p>Встряхни снежный шар справа от книг. <small>До него можно добраться по стрелке.</small></p></li>
+  </ol>
+  <button id="reward" hidden>Открыть тайный разворот</button>
+  <button id="enter" hidden>Открыть портал</button>
+</dialog>
+<dialog id="puzzle" aria-labelledby="waxTitle">
+  <h2 id="waxTitle">Сургучная печать</h2>
+  <p>Как менялась печать? Нажми на знаки в порядке первых трёх разворотов.</p>
+  <div class="runes">
+    <button aria-label="Солнце" data-key="2">☀</button>
+    <button aria-label="Луна" data-key="0">☾</button>
+    <button aria-label="Башня" data-key="1">♜</button>
+  </div>
+  <p id="puzzleResult" role="status">·　·　·</p>
+  <button id="sealIt" disabled>Запечатать</button>
+  <button id="cancelWax">Вернуться к книге</button>
+</dialog>
+<dialog id="portal" aria-label="Портал в Зен">
+  <div id="breach">
+    <div id="vista"><img src="assets/books/portal.webp" alt="Путешественница в защитном костюме протягивает открытку среди парящих островов" draggable="false"></div>
+    <canvas id="spores" aria-hidden="true"></canvas>
+    <button id="getCard" aria-label="Забрать открытку Half-Life 3 — скоро™"></button>
+  </div>
+  <p id="invite">Нажми на открытку</p>
+  <button id="exitGate" aria-label="Закрыть портал">×</button>
+</dialog>
+</body>
+</html>
